@@ -418,3 +418,13 @@ def main():
 
 if __name__ == "__main__":
     main()
+def test_bone_rename(self):
+    arm_ob, arm = self.create_armature()
+    bpy.ops.object.mode_set(mode='EDIT')
+
+    bone = arm.edit_bones.new("bone_old")
+    bone.tail = (1, 0, 0)
+
+    bone.name = "bone_new"
+
+    self.assertEqual(bone.name, "bone_new")
