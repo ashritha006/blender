@@ -89,9 +89,10 @@ static bke::cryptomatte::CryptomatteSessionPtr cryptomatte_init_from_node_image(
   ImBuf *ibuf = BKE_image_acquire_ibuf(image, &image_user, nullptr);
   RenderResult *render_result = image->rr;
   if (render_result) {
-    session = bke::cryptomatte::CryptomatteSessionPtr(
-        BKE_cryptomatte_init_from_render_result(render_result));
+    auto *cryptomatte_session=BKE_cryptomatte_init_from_render_result(render_result);
+    session = bke::cryptomatte::CryptomatteSessionPtr(cryptomatte_session);
   }
+  /* Release image buffer after Cryptomatte extraction to avoid memory Leaks. */
   BKE_image_release_ibuf(image, ibuf, nullptr);
   return session;
 }
